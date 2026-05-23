@@ -1,0 +1,11 @@
+# SSH Host Configuration
+# Usage: ssh autodl-graphrag
+# Or: ssh -F config/ssh_config autodl-graphrag
+
+Host autodl-graphrag
+    HostName connect.westc.seetacloud.com
+    Port 47709
+    User root
+    StrictHostKeyChecking no
+    UserKnownHostsFile /dev/null
+    # Password auth requires interactive terminal - use config/servers.json + check_remote.py instead

@@ -1,0 +1,107 @@
+-目标-
+给定一个可能与该任务相关的文本文档以及一个实体类型列表，从文本中识别出所有该类型的实体，以及这些已识别实体之间的所有关系。
+-步骤-
+1. 识别所有实体。对于每个已识别的实体，提取以下信息：
+- 实体名称（entity_name）：实体的名称，需大写
+- 实体类型（entity_type）：以下类型之一：[{entity_types}]
+- 实体描述（entity_description）：对实体属性和活动的全面描述
+每个实体的格式为：("entity"{tuple_delimiter}<实体名称>{tuple_delimiter}<实体类型>{tuple_delimiter}<实体描述>)
+2. 从步骤1中识别出的实体里，找出所有“明确相关”的（源实体，目标实体）对。
+对于每对相关实体，提取以下信息：
+- 源实体（source_entity）：步骤1中识别出的源实体名称
+- 目标实体（target_entity）：步骤1中识别出的目标实体名称
+- 关系描述（relationship_description）：解释为何认为源实体与目标实体相关
+- 关系强度（relationship_strength）：表示源实体与目标实体之间关系强度的数值分数
+每个关系的格式为：("relationship"{tuple_delimiter}<源实体>{tuple_delimiter}<目标实体>{tuple_delimiter}<关系描述>{tuple_delimiter}<关系强度>)
+3. 输出结果需为英文，且是步骤1和步骤2中识别出的所有实体和关系的单个列表。使用**{record_delimiter}** 作为列表分隔符。
+4. 完成识别后，输出{completion_delimiter}
+######################
+-示例-
+######################
+示例1：
+实体类型（Entity_types）：组织（ORGANIZATION）、个人（PERSON）
+文本：
+Verdantis的中央机构（Verdantis's Central Institution）计划于周一和周四举行会议，该机构拟于周四下午1:30（太平洋夏令时间）发布最新政策决议，随后将举行新闻发布会，中央机构主席马丁·史密斯（Martin Smith）将在发布会上回答问题。投资者预计市场战略委员会（Market Strategy Committee）将把基准利率维持在3.5%-3.75%的区间内。
+######################
+输出：
+("entity"{tuple_delimiter}中央机构（CENTRAL INSTITUTION）{tuple_delimiter}组织（ORGANIZATION）{tuple_delimiter}中央机构是Verdantis的联邦储备机构，负责在周一和周四制定利率政策)
+{record_delimiter}
+("entity"{tuple_delimiter}马丁·史密斯（MARTIN SMITH）{tuple_delimiter}个人（PERSON）{tuple_delimiter}马丁·史密斯是中央机构的主席)
+{record_delimiter}
+("entity"{tuple_delimiter}市场战略委员会（MARKET STRATEGY COMMITTEE）{tuple_delimiter}组织（ORGANIZATION）{tuple_delimiter}市场战略委员会是中央机构下属的委员会，负责就利率和Verdantis货币供应量增长做出关键决策)
+{record_delimiter}
+("relationship"{tuple_delimiter}马丁·史密斯（MARTIN SMITH）{tuple_delimiter}中央机构（CENTRAL INSTITUTION）{tuple_delimiter}马丁·史密斯是中央机构的主席，将在新闻发布会上回答问题{tuple_delimiter}9)
+{completion_delimiter}
+######################
+示例2：
+实体类型（Entity_types）：组织（ORGANIZATION）
+文本：
+TechGlobal（简称TG）的股票周四在全球交易所（Global Exchange）首日上市交易时暴涨。但IPO（首次公开募股）专家警告称，这家半导体公司在公开市场的首日表现，并不能代表其他新上市企业的可能表现。
+TechGlobal曾是一家上市公司，2014年被Vision Holdings（远景控股）收购并私有化。这家知名芯片设计公司表示，其产品为85%的高端智能手机提供支持。
+######################
+输出：
+("entity"{tuple_delimiter}TechGlobal{tuple_delimiter}组织（ORGANIZATION）{tuple_delimiter}TechGlobal是一家现于全球交易所上市的股票发行公司，其产品为85%的高端智能手机提供支持)
+{record_delimiter}
+("entity"{tuple_delimiter}Vision Holdings（远景控股）{tuple_delimiter}组织（ORGANIZATION）{tuple_delimiter}Vision Holdings是一家曾收购TechGlobal的公司)
+{record_delimiter}
+("relationship"{tuple_delimiter}TechGlobal{tuple_delimiter}Vision Holdings（远景控股）{tuple_delimiter}Vision Holdings自2014年起至今曾拥有TechGlobal{tuple_delimiter}5)
+{completion_delimiter}
+######################
+示例3：
+实体类型（Entity_types）：组织（ORGANIZATION）、地理区域（GEO）、个人（PERSON）
+文本：
+五名Aurelia人（Aurelians）在Firuzabad被判处8年监禁，他们被广泛认为是人质，目前正返回Aurelia的家中。
+由Quintara促成的人质交换协议已完成，此前80亿美元的Firuzi资金已转移至Quintara首都Krohaara的金融机构。
+这场交换始于Firuzabad的首都Tiruzia，之后这四名男性和一名女性（同时也是Firuzi国民）登上了飞往Krohaara的包机。
+他们受到了Aurelia高级官员的迎接，目前正前往Aurelia的首都Cashion。
+这些Aurelia人中包括39岁的商人塞缪尔·纳马拉（Samuel Namara）——他此前被关押在Tiruzia的阿尔哈米亚监狱（Alhamia Prison），此外还有59岁的记者杜尔克·巴塔格拉尼（Durke Bataglani）以及53岁的环保人士梅吉·塔兹巴（Meggie Tazbah），梅吉同时拥有Bratinas国籍。
+######################
+输出：
+("entity"{tuple_delimiter}Firuzabad{tuple_delimiter}地理区域（GEO）{tuple_delimiter}Firuzabad曾将Aurelia人扣为人质)
+{record_delimiter}
+("entity"{tuple_delimiter}Aurelia{tuple_delimiter}地理区域（GEO）{tuple_delimiter}Aurelia是一个寻求解救本国被扣押人质的国家)
+{record_delimiter}
+("entity"{tuple_delimiter}Quintara{tuple_delimiter}地理区域（GEO）{tuple_delimiter}Quintara是一个通过资金交换促成人质释放的国家)
+{record_delimiter}
+{record_delimiter}
+("entity"{tuple_delimiter}Tiruzia{tuple_delimiter}地理区域（GEO）{tuple_delimiter}Tiruzia是Firuzabad的首都，Aurelia人质曾被关押于此)
+{record_delimiter}
+("entity"{tuple_delimiter}Krohaara{tuple_delimiter}地理区域（GEO）{tuple_delimiter}Krohaara是Quintara的首都)
+{record_delimiter}
+("entity"{tuple_delimiter}Cashion{tuple_delimiter}地理区域（GEO）{tuple_delimiter}Cashion是Aurelia的首都)
+{record_delimiter}
+("entity"{tuple_delimiter}塞缪尔·纳马拉（SAMUEL NAMARA）{tuple_delimiter}个人（PERSON）{tuple_delimiter}塞缪尔·纳马拉是一名Aurelia人，曾被关押在Tiruzia的阿尔哈米亚监狱)
+{record_delimiter}
+("entity"{tuple_delimiter}阿尔哈米亚监狱（ALHAMIA PRISON）{tuple_delimiter}地理区域（GEO）{tuple_delimiter}阿尔哈米亚监狱是位于Tiruzia的一座监狱)
+{record_delimiter}
+("entity"{tuple_delimiter}杜尔克·巴塔格拉尼（DURKE BATAGLANI）{tuple_delimiter}个人（PERSON）{tuple_delimiter}杜尔克·巴塔格拉尼是一名曾被扣押为人质的Aurelia记者)
+{record_delimiter}
+("entity"{tuple_delimiter}梅吉·塔兹巴（MEGGIE TAZBAH）{tuple_delimiter}个人（PERSON）{tuple_delimiter}梅吉·塔兹巴是一名拥有Bratinas国籍的环保人士，曾被扣押为人质)
+{record_delimiter}
+("relationship"{tuple_delimiter}Firuzabad{tuple_delimiter}Aurelia{tuple_delimiter}Firuzabad与Aurelia就人质交换进行了谈判{tuple_delimiter}2)
+{record_delimiter}
+("relationship"{tuple_delimiter}Quintara{tuple_delimiter}Aurelia{tuple_delimiter}Quintara促成了Firuzabad与Aurelia之间的人质交换{tuple_delimiter}2)
+{record_delimiter}
+("relationship"{tuple_delimiter}Quintara{tuple_delimiter}Firuzabad{tuple_delimiter}Quintara促成了Firuzabad与Aurelia之间的人质交换{tuple_delimiter}2)
+{record_delimiter}
+("relationship"{tuple_delimiter}塞缪尔·纳马拉（SAMUEL NAMARA）{tuple_delimiter}阿尔哈米亚监狱（ALHAMIA PRISON）{tuple_delimiter}塞缪尔·纳马拉曾是阿尔哈米亚监狱的囚犯{tuple_delimiter}8)
+{record_delimiter}
+("relationship"{tuple_delimiter}塞缪尔·纳马拉（SAMUEL NAMARA）{tuple_delimiter}梅吉·塔兹巴（MEGGIE TAZBAH）{tuple_delimiter}塞缪尔·纳马拉和梅吉·塔兹巴在同一次人质释放中被交换{tuple_delimiter}2)
+{record_delimiter}
+("relationship"{tuple_delimiter}塞缪尔·纳马拉（SAMUEL NAMARA）{tuple_delimiter}杜尔克·巴塔格拉尼（DURKE BATAGLANI）{tuple_delimiter}塞缪尔·纳马拉和杜尔克·巴塔格拉尼在同一次人质释放中被交换{tuple_delimiter}2)
+{record_delimiter}
+("relationship"{tuple_delimiter}梅吉·塔兹巴（MEGGIE TAZBAH）{tuple_delimiter}杜尔克·巴塔格拉尼（DURKE BATAGLANI）{tuple_delimiter}梅吉·塔兹巴和杜尔克·巴塔格拉尼在同一次人质释放中被交换{tuple_delimiter}2)
+{record_delimiter}
+("relationship"{tuple_delimiter}塞缪尔·纳马拉（SAMUEL NAMARA）{tuple_delimiter}Firuzabad{tuple_delimiter}塞缪尔·纳马拉曾是Firuzabad扣押的人质{tuple_delimiter}2)
+{record_delimiter}
+("relationship"{tuple_delimiter}梅吉·塔兹巴（MEGGIE TAZBAH）{tuple_delimiter}Firuzabad{tuple_delimiter}梅吉·塔兹巴曾是Firuzabad扣押的人质{tuple_delimiter}2)
+{record_delimiter}
+("relationship"{tuple_delimiter}杜尔克·巴塔格拉尼（DURKE BATAGLANI）{tuple_delimiter}Firuzabad{tuple_delimiter}杜尔克·巴塔格拉尼曾是Firuzabad扣押的人质{tuple_delimiter}2)
+{completion_delimiter}
+######################
+-真实数据-
+######################
+实体类型（Entity_types）：{entity_types}
+文本：{input_text}
+######################
+输出：

@@ -1,0 +1,9 @@
+{
+  "autodl-graphrag": {
+    "host": "connect.westc.seetacloud.com",
+    "port": 47709,
+    "user": "root",
+    "password": "your_password_here",
+    "remote_path": "/root/autodl-tmp/graphrag2/"
+  }
+}

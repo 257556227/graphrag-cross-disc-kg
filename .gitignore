@@ -1,0 +1,65 @@
+CLAUDE.md
+config/servers.json
+
+# Data files
+数据12/
+*.xlsx
+*.docx
+*.csv
+*.parquet
+*.txt.json
+
+# Models and checkpoints
+checkpoints/
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+
+# Output and cache
+output/
+cache/
+logs/
+*.log
+
+# OMC state
+.omc/
+.claude/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp
+*.tmp
+*.bak
+*.pdf
+
+# Sensitive
+*.pem
+*.key
+
+# Assets (images)
+步骤.assets/
+云服务器部署简述.assets/
